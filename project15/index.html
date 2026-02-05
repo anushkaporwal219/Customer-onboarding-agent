@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnboardAI | Intelligent Onboarding Automation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="onboarding-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-rocket"></i>
+                    <h1>Onboard<span class="ai">AI</span></h1>
+                </div>
+                <nav class="main-nav">
+                    <a href="#" class="nav-link active">
+                        <i class="fas fa-home"></i>
+                        Dashboard
+                    </a>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-graduation-cap"></i>
+                        Learning
+                    </a>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        Documentation
+                    </a>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        Team
+                    </a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="user-menu">
+                    <div class="user-avatar">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" alt="User Avatar">
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Alex Chen</span>
+                        <span class="user-role">New Developer</span>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel: User Profile & Progress -->
+            <div class="left-panel">
+                <!-- User Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" alt="Profile">
+                            <div class="online-status"></div>
+                        </div>
+                        <div class="profile-info">
+                            <h3>Alex Chen</h3>
+                            <p class="role">Software Developer</p>
+                            <p class="company">TechCorp Inc.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-metrics">
+                        <div class="metric">
+                            <div class="metric-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-value">65%</span>
+                                <span class="metric-label">Onboarding Complete</span>
+                            </div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-value">3 days</span>
+                                <span class="metric-label">Time Saved</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-compression">
+                        <h4>Profile Compression</h4>
+                        <div class="compression-bar">
+                            <div class="compression-fill" style="width: 78%">
+                                <span>78% compressed</span>
+                            </div>
+                        </div>
+                        <p class="compression-info">
+                            <i class="fas fa-database"></i>
+                            2.3MB → 512KB (78% reduction)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Onboarding Progress -->
+                <div class="progress-card">
+                    <h3><i class="fas fa-tasks"></i> Onboarding Progress</h3>
+                    <div class="progress-steps">
+                        <div class="step completed">
+                            <div class="step-number">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="step-info">
+                                <h4>Account Setup</h4>
+                                <p>Completed 2 days ago</p>
+                            </div>
+                        </div>
+                        <div class="step completed">
+                            <div class="step-number">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="step-info">
+                                <h4>Initial Training</h4>
+                                <p>Completed yesterday</p>
+                            </div>
+                        </div>
+                        <div class="step active">
+                            <div class="step-number">3</div>
+                            <div class="step-info">
+                                <h4>Product Knowledge</h4>
+                                <p>In progress</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-info">
+                                <h4>Team Integration</h4>
+                                <p>Upcoming</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div class="step-info">
+                                <h4>First Task</h4>
+                                <p>Pending</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="actions-card">
+                    <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn" id="compress-docs">
+                            <i class="fas fa-compress-alt"></i>
+                            Compress Docs
+                        </button>
+                        <button class="action-btn" id="generate-path">
+                            <i class="fas fa-road"></i>
+                            Generate Path
+                        </button>
+                        <button class="action-btn" id="schedule-meeting">
+                            <i class="fas fa-calendar-plus"></i>
+                            Schedule Meeting
+                        </button>
+                        <button class="action-btn" id="export-data">
+                            <i class="fas fa-file-export"></i>
+                            Export Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Panel: Main Dashboard -->
+            <div class="center-panel">
+                <!-- Welcome & Personalization -->
+                <div class="welcome-card">
+                    <div class="welcome-content">
+                        <h2>Welcome, Alex! 👋</h2>
+                        <p class="welcome-subtitle">Your personalized onboarding journey has been created based on:</p>
+                        <div class="personalization-tags">
+                            <span class="tag">
+                                <i class="fas fa-code"></i> Developer Role
+                            </span>
+                            <span class="tag">
+                                <i class="fas fa-brain"></i> Fast Learner
+                            </span>
+                            <span class="tag">
+                                <i class="fas fa-project-diagram"></i> Project Alpha
+                            </span>
+                            <span class="tag">
+                                <i class="fas fa-chart-line"></i> Data-driven
+                            </span>
+                        </div>
+                    </div>
+                    <div class="compression-badge">
+                        <i class="fas fa-archive"></i>
+                        <div>
+                            <strong>84%</strong>
+                            <span>Documentation Compressed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smart Documentation Compression -->
+                <div class="compression-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-file-archive"></i> Smart Documentation Compression</h3>
+                        <div class="compression-stats">
+                            <span class="stat">
+                                <i class="fas fa-weight-hanging"></i>
+                                156MB → 24MB
+                            </span>
+                            <span class="stat">
+                                <i class="fas fa-clock"></i>
+                                3.2s processing time
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="compression-view">
+                        <div class="original-docs">
+                            <h4>Original Documentation</h4>
+                            <div class="docs-list">
+                                <div class="doc-item large">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <span>Product_Manual_v3.2.pdf</span>
+                                    <span class="doc-size">48MB</span>
+                                </div>
+                                <div class="doc-item">
+                                    <i class="fas fa-file-word"></i>
+                                    <span>API_Documentation.docx</span>
+                                    <span class="doc-size">32MB</span>
+                                </div>
+                                <div class="doc-item">
+                                    <i class="fas fa-file-code"></i>
+                                    <span>Codebase_Overview.md</span>
+                                    <span class="doc-size">28MB</span>
+                                </div>
+                                <div class="doc-item">
+                                    <i class="fas fa-file-video"></i>
+                                    <span>Training_Videos.zip</span>
+                                    <span class="doc-size">48MB</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="compression-process">
+                            <div class="compression-animation">
+                                <div class="arrow">
+                                    <i class="fas fa-long-arrow-alt-right"></i>
+                                </div>
+                                <div class="compression-icon">
+                                    <i class="fas fa-compress-arrows-alt fa-spin"></i>
+                                </div>
+                                <button class="compress-now-btn" id="compress-now">
+                                    <i class="fas fa-bolt"></i>
+                                    Compress Now
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="compressed-docs">
+                            <h4>Compressed & Personalized</h4>
+                            <div class="docs-list">
+                                <div class="doc-item compressed">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span>Essential_Guide.md</span>
+                                    <span class="doc-size">2.4MB</span>
+                                    <span class="compression-badge">95%</span>
+                                </div>
+                                <div class="doc-item compressed">
+                                    <i class="fas fa-code"></i>
+                                    <span>API_Quickstart.js</span>
+                                    <span class="doc-size">1.2MB</span>
+                                    <span class="compression-badge">96%</span>
+                                </div>
+                                <div class="doc-item compressed">
+                                    <i class="fas fa-play-circle"></i>
+                                    <span>Key_Concepts.mp4</span>
+                                    <span class="doc-size">12MB</span>
+                                    <span class="compression-badge">75%</span>
+                                </div>
+                                <div class="doc-item compressed">
+                                    <i class="fas fa-question-circle"></i>
+                                    <span>Personalized_FAQs.json</span>
+                                    <span class="doc-size">0.8MB</span>
+                                    <span class="compression-badge">98%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="compression-controls">
+                        <div class="compression-slider">
+                            <label for="compression-level">
+                                <i class="fas fa-sliders-h"></i>
+                                Compression Level
+                            </label>
+                            <input type="range" id="compression-level" min="50" max="95" value="84" class="slider">
+                            <div class="slider-labels">
+                                <span>Balanced</span>
+                                <span>Aggressive</span>
+                            </div>
+                        </div>
+                        <div class="compression-options">
+                            <label class="checkbox-option">
+                                <input type="checkbox" checked>
+                                <span>Remove redundancies</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" checked>
+                                <span>Personalize content</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox">
+                                <span>Include multimedia</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personalized Learning Path -->
+                <div class="learning-path-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-map-signs"></i> Your Personalized Learning Path</h3>
+                        <span class="path-status">AI-Generated • Updated 2h ago</span>
+                    </div>
+                    
+                    <div class="path-timeline">
+                        <div class="timeline-item completed">
+                            <div class="timeline-marker">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Day 1: Foundation</h4>
+                                <p>Company culture, tools setup, basic training</p>
+                                <div class="timeline-metrics">
+                                    <span><i class="fas fa-clock"></i> 4.2h</span>
+                                    <span><i class="fas fa-check-circle"></i> 100%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item current">
+                            <div class="timeline-marker">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Day 2-3: Product Mastery</h4>
+                                <p>Compressed docs, API training, codebase overview</p>
+                                <div class="timeline-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 65%"></div>
+                                    </div>
+                                    <span>65% complete</span>
+                                </div>
+                                <button class="resume-btn">
+                                    <i class="fas fa-play"></i>
+                                    Resume Learning
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item upcoming">
+                            <div class="timeline-marker">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Day 4-5: Team Integration</h4>
+                                <p>Pair programming, team meetings, first contributions</p>
+                                <div class="timeline-metrics">
+                                    <span><i class="fas fa-calendar"></i> Starts tomorrow</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item future">
+                            <div class="timeline-marker">
+                                <i class="fas fa-flag"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Day 6-10: First Project</h4>
+                                <p>Independent work, code review, deployment</p>
+                                <div class="timeline-metrics">
+                                    <span><i class="fas fa-calendar"></i> Next week</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Analytics & AI Assistant -->
+            <div class="right-panel">
+                <!-- AI Assistant -->
+                <div class="assistant-card">
+                    <div class="assistant-header">
+                        <div class="assistant-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="assistant-info">
+                            <h3>OnboardAI Assistant</h3>
+                            <p class="assistant-status">
+                                <span class="status-dot active"></span>
+                                Online & Ready
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="assistant-chat">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message ai">
+                                <div class="message-content">
+                                    <p>Hello Alex! I've analyzed your profile and created a personalized onboarding path. I can help you navigate documentation, answer questions, or adjust your learning pace.</p>
+                                    <span class="message-time">Just now</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quick-questions">
+                            <button class="quick-question">
+                                <i class="fas fa-question-circle"></i>
+                                What should I learn first?
+                            </button>
+                            <button class="quick-question">
+                                <i class="fas fa-file-alt"></i>
+                                Show me API docs
+                            </button>
+                            <button class="quick-question">
+                                <i class="fas fa-users"></i>
+                                Who's my mentor?
+                            </button>
+                        </div>
+                        
+                        <div class="chat-input">
+                            <input type="text" placeholder="Ask me anything about onboarding..." id="ai-input">
+                            <button id="send-message">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Dashboard -->
+                <div class="analytics-card">
+                    <h3><i class="fas fa-chart-bar"></i> Onboarding Analytics</h3>
+                    
+                    <div class="analytics-grid">
+                        <div class="analytic-item">
+                            <div class="analytic-icon time-saved">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="analytic-data">
+                                <span class="analytic-value">72%</span>
+                                <span class="analytic-label">Time Saved</span>
+                            </div>
+                        </div>
+                        
+                        <div class="analytic-item">
+                            <div class="analytic-icon comprehension">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="analytic-data">
+                                <span class="analytic-value">89%</span>
+                                <span class="analytic-label">Comprehension</span>
+                            </div>
+                        </div>
+                        
+                        <div class="analytic-item">
+                            <div class="analytic-icon engagement">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="analytic-data">
+                                <span class="analytic-value">94%</span>
+                                <span class="analytic-label">Engagement</span>
+                            </div>
+                        </div>
+                        
+                        <div class="analytic-item">
+                            <div class="analytic-icon compression">
+                                <i class="fas fa-compress-alt"></i>
+                            </div>
+                            <div class="analytic-data">
+                                <span class="analytic-value">84%</span>
+                                <span class="analytic-label">Compression</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-chart">
+                        <canvas id="progressChart" width="300" height="150"></canvas>
+                    </div>
+                </div>
+
+                <!-- Team Connections -->
+                <div class="team-card">
+                    <h3><i class="fas fa-user-friends"></i> Recommended Connections</h3>
+                    <div class="team-list">
+                        <div class="team-member">
+                            <div class="member-avatar">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah" alt="Sarah">
+                            </div>
+                            <div class="member-info">
+                                <h4>Sarah Johnson</h4>
+                                <p>Senior Developer • Your Mentor</p>
+                            </div>
+                            <button class="connect-btn">
+                                <i class="fas fa-comment"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="team-member">
+                            <div class="member-avatar">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Mike" alt="Mike">
+                            </div>
+                            <div class="member-info">
+                                <h4>Mike Chen</h4>
+                                <p>Product Manager • Project Alpha</p>
+                            </div>
+                            <button class="connect-btn">
+                                <i class="fas fa-comment"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="team-member">
+                            <div class="member-avatar">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Lisa" alt="Lisa">
+                            </div>
+                            <div class="member-info">
+                                <h4>Lisa Rodriguez</h4>
+                                <p>DevOps Engineer • Infrastructure</p>
+                            </div>
+                            <button class="connect-btn">
+                                <i class="fas fa-comment"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next Actions -->
+                <div class="next-actions-card">
+                    <h3><i class="fas fa-forward"></i> Next Recommended Actions</h3>
+                    <div class="actions-list">
+                        <div class="action-item priority">
+                            <div class="action-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="action-details">
+                                <h4>Complete API Tutorial</h4>
+                                <p>Estimated: 45 min • 85% relevance</p>
+                            </div>
+                            <button class="action-start">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="action-item">
+                            <div class="action-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="action-details">
+                                <h4>Watch Product Demo</h4>
+                                <p>Estimated: 25 min • 72% relevance</p>
+                            </div>
+                            <button class="action-start">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="action-item">
+                            <div class="action-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="action-details">
+                                <h4>Schedule 1:1 with Mentor</h4>
+                                <p>Estimated: 30 min • 68% relevance</p>
+                            </div>
+                            <button class="action-start">
+                                <i class="fas fa-calendar"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Panel: Documentation Viewer -->
+        <div class="bottom-panel">
+            <div class="docs-viewer">
+                <div class="viewer-header">
+                    <h3><i class="fas fa-file-code"></i> Compressed Documentation Viewer</h3>
+                    <div class="viewer-controls">
+                        <button class="viewer-btn" id="prev-doc">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span class="doc-title" id="doc-title">Essential_Guide.md</span>
+                        <button class="viewer-btn" id="next-doc">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <span class="doc-size">2.4MB</span>
+                        <button class="viewer-btn" id="fullscreen">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="viewer-content" id="viewer-content">
+                    <!-- Documentation content will be loaded here -->
+                    <div class="doc-content">
+                        <h1>Essential Product Guide</h1>
+                        <p><strong>Compressed Version</strong> • 84% smaller than original</p>
+                        
+                        <div class="doc-section">
+                            <h2><i class="fas fa-bolt"></i> Quick Start</h2>
+                            <p>Based on your <strong>developer profile</strong>, here are the essentials:</p>
+                            <pre><code>// Initialize the API
+const api = new ProductAPI({
+    apiKey: 'your-key',
+    environment: 'production'
+});
+
+// Make your first request
+api.getUserData().then(response => {
+    console.log('Success:', response);
+});</code></pre>
+                        </div>
+                        
+                        <div class="doc-section">
+                            <h2><i class="fas fa-star"></i> Key Concepts</h2>
+                            <ul>
+                                <li><strong>Modular Architecture</strong>: Each component operates independently</li>
+                                <li><strong>Real-time Updates</strong>: WebSocket connections for live data</li>
+                                <li><strong>Scalable Design</strong>: Built for 1M+ concurrent users</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewer-footer">
+                    <div class="compression-info">
+                        <i class="fas fa-database"></i>
+                        <span>Original: 48MB • Compressed: 2.4MB • Savings: 95%</span>
+                    </div>
+                    <div class="viewer-actions">
+                        <button class="action-btn">
+                            <i class="fas fa-download"></i>
+                            Download
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-share"></i>
+                            Share
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-bookmark"></i>
+                            Bookmark
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="compression-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-compress-arrows-alt"></i> Compression in Progress</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="compression-animation-large">
+                    <div class="spinner">
+                        <i class="fas fa-compress-alt fa-spin"></i>
+                    </div>
+                    <p>Analyzing and compressing documentation...</p>
+                    <div class="progress-bar-large">
+                        <div class="progress-fill" id="compression-progress"></div>
+                    </div>
+                    <div class="compression-stats" id="compression-stats">
+                        <div class="stat">
+                            <span class="stat-label">Files Processed:</span>
+                            <span class="stat-value">0/156</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Size Reduction:</span>
+                            <span class="stat-value">0%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Time Saved:</span>
+                            <span class="stat-value">0h</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
